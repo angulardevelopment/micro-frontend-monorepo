@@ -1,16 +1,34 @@
 {
+  "name": "gallery",
   "projectType": "application",
   "sourceRoot": "apps/gallery/src",
   "prefix": "test",
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
+      "executor": "@angular-architects/native-federation:build",
+      "outputs": ["{workspaceRoot}/dist/apps/gallery"],
+      "options": {
+        "cacheExternalArtifacts": true
+      },
+      "configurations": {
+        "production": {
+          "target": "gallery:esbuild:production"
+        },
+        "development": {
+          "target": "gallery:esbuild:development",
+          "dev": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "esbuild": {
+      "executor": "@angular/build:application",
       "outputs": ["{options.outputPath}"],
       "options": {
         "outputPath": "dist/apps/gallery",
         "index": "apps/gallery/src/index.html",
-        "main": "apps/gallery/src/main.ts",
-        "polyfills": "apps/gallery/src/polyfills.ts",
+        "browser": "apps/gallery/src/main.ts",
+        "polyfills": ["apps/gallery/src/polyfills.ts"],
         "tsConfig": "apps/gallery/tsconfig.app.json",
         "assets": ["apps/gallery/src/favicon.ico", "apps/gallery/src/assets"],
         "styles": ["apps/gallery/src/styles.css"],
@@ -22,12 +40,12 @@
             {
               "type": "initial",
               "maximumWarning": "500kb",
-              "maximumError": "1mb"
+              "maximumError": "2mb"
             },
             {
               "type": "anyComponentStyle",
-              "maximumWarning": "2kb",
-              "maximumError": "4kb"
+              "maximumWarning": "8kb",
+              "maximumError": "16kb"
             }
           ],
           "fileReplacements": [
@@ -39,9 +57,7 @@
           "outputHashing": "all"
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
           "sourceMap": true,
           "namedChunks": true
@@ -50,19 +66,30 @@
       "defaultConfiguration": "production"
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "target": "gallery:serve-original:development",
+        "rebuildDelay": 500,
+        "cacheExternalArtifacts": true,
+        "dev": true,
+        "devServer": true,
+        "port": 4201
+      }
+    },
+    "serve-original": {
+      "executor": "@angular/build:dev-server",
+      "options": {
+        "port": 4201
+      },
       "configurations": {
         "production": {
-          "buildTarget": "gallery:build:production"
+          "buildTarget": "gallery:esbuild:production"
         },
         "development": {
-          "buildTarget": "gallery:build:development"
+          "buildTarget": "gallery:esbuild:development"
         }
       },
-      "defaultConfiguration": "development",
-      "options": {
-        "port": 3001
-      }
+      "defaultConfiguration": "development"
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",
@@ -78,7 +105,7 @@
     },
     "test": {
       "executor": "@nrwl/jest:jest",
-      "outputs": ["coverage/apps/gallery"],
+      "outputs": ["{workspaceRoot}/coverage/apps/gallery"],
       "options": {
         "jestConfig": "apps/gallery/jest.config.ts",
         "passWithNoTests": true

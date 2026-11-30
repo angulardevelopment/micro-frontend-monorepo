@@ -5,8 +5,12 @@
   "scripts": {
     "ng": "nx",
     "postinstall": "node ./decorate-angular-cli.js",
-    "start": "nx serve --port=4321",
+    "start": "nx serve shell --port=4200",
+    "start:shell": "nx serve shell",
+    "start:gallery": "nx serve gallery",
+    "start:admin": "nx serve admin",
     "build": "nx build",
+    "build:nf-demo": "nx run-many --target=build --projects=gallery,admin,shell --parallel=1",
     "test": "nx test",
     "run:all": "node node_modules/@angular-architects/module-federation/src/server/mf-dev-server.js",
     "build:shared-data-store": "nx build shared-data-store",

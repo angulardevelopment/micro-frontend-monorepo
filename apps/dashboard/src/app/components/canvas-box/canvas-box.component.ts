@@ -4,6 +4,7 @@ import * as THREE from 'three';
   selector: 'test-canvas-box',
   templateUrl: './canvas-box.component.html',
   styleUrls: ['./canvas-box.component.css'],
+  standalone: false,
 })
 export class CanvasBoxComponent implements OnInit {
   constructor() {}

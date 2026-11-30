@@ -1,16 +1,16 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { RouterModule } from '@angular/router';
 
 import { AppComponent } from './app.component';
-import { RouterModule } from '@angular/router';
-import { ButtonComponent } from './button/button.component';
-import { ToggleSwitchComponent } from './toggle-switch/toggle-switch.component';
+import { AdminEntryModule } from './remote-entry/admin-entry.module';
 
 @NgModule({
-  declarations: [AppComponent, ButtonComponent, ToggleSwitchComponent],
+  declarations: [],
   imports: [
     BrowserModule,
-    RouterModule.forRoot([], { initialNavigation: 'enabledBlocking' }),
+    AdminEntryModule,
+    RouterModule.forRoot([]),
   ],
   providers: [],
   bootstrap: [AppComponent],

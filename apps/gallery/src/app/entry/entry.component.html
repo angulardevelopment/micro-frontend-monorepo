@@ -1,10 +1,38 @@
-<div class="container">
+<div class="gallery-remote-wrapper">
+  <header class="remote-banner">
+    <div class="badge-row">
+      <span class="pill pill-remote">REMOTE MFE: {{ remoteMetadata.name }} (Port {{ remoteMetadata.port }})</span>
+      <span class="pill pill-scope">ShareScope: {{ remoteMetadata.shareScope }}</span>
+      <span class="pill pill-store">Shared Library: {{ remoteMetadata.sharedStore }}</span>
+    </div>
+    <h2>Federated Gallery Micro-Frontend</h2>
+    <p>
+      Loaded dynamically at runtime via <code>loadRemoteModule('gallery', './Module')</code> using Browser Import Maps.
+      Click any card below to toggle selection in the shared singleton NgRx store (<code>@test/shared/data-store</code>) —
+      your selection persists automatically when you navigate back to the <strong>Shell Host</strong>!
+    </p>
+  </header>
+
+  <div class="container">
     <ng-container *ngFor="let cat of cats | async">
-       <div class="child" (click)="toggleSelectCat(cat)" [ngClass]="{ selected: isSelected(cat.id) | async }">
-           <h3>{{ cat.title }}</h3>
-          <div>
-            <img [src]="cat.url" alt="" />
-          </div>
+      <div
+        class="child"
+        (click)="toggleSelectCat(cat)"
+        [ngClass]="{ selected: isSelected(cat.id) | async }"
+      >
+        <div class="card-status">
+          <span class="status-badge" *ngIf="isSelected(cat.id) | async; else unselectedTpl">
+            ✓ Synced to Shell Store
+          </span>
+          <ng-template #unselectedTpl>
+            <span class="status-badge muted">Click to Select</span>
+          </ng-template>
         </div>
-     </ng-container>
- </div>
+        <h3>{{ cat.title }}</h3>
+        <div class="img-box">
+          <img [src]="cat.url" [alt]="cat.title" />
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

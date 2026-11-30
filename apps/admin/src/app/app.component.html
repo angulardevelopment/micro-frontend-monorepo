@@ -1,3 +1,99 @@
+<div class="admin-mfe-container">
+  <header class="admin-header">
+    <div class="header-badges">
+      <span class="badge badge-remote">REMOTE MFE: admin (Port 4202)</span>
+      <span class="badge badge-builder">Builder: @angular-architects/native-federation:build</span>
+      <span class="badge badge-esbuild">Engine: @angular/build:application (esbuild)</span>
+    </div>
+    <h2>Native Federation Maintenance &amp; Architecture Console</h2>
+    <p>
+      This entire console is a separately compiled Micro-Frontend (<code>apps/admin</code>) exposed via
+      <code>remoteEntry.json</code> and loaded on-demand into the Shell.
+    </p>
+  </header>
+
+  <section class="card-section">
+    <h3>1. Interactive Version &amp; Maintenance Lifecycle Simulator</h3>
+    <p class="section-subtitle">
+      Select a real-world maintenance scenario below to see how <code>@angular-architects/native-federation</code>
+      protects large enterprise monorepos and multi-repo teams during upgrades:
+    </p>
+
+    <div class="scenario-tabs">
+      <button
+        *ngFor="let s of scenarios"
+        type="button"
+        class="scenario-tab"
+        [class.active]="s.id === selectedScenarioId"
+        (click)="selectScenario(s.id)"
+      >
+        {{ s.title }}
+      </button>
+    </div>
+
+    <div class="scenario-panel" *ngIf="activeScenario as scenario">
+      <div class="scenario-grid">
+        <div class="meta-box">
+          <span class="meta-label">Host Environment</span>
+          <strong>{{ scenario.hostVersion }}</strong>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Remote Environment</span>
+          <strong>{{ scenario.remoteVersion }}</strong>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Runtime Resolution</span>
+          <span class="outcome-pill" [ngClass]="scenario.outcome">
+            {{ scenario.outcomeLabel }}
+          </span>
+        </div>
+      </div>
+
+      <div class="code-strip">
+        <code>{{ scenario.shareScopeConfig }}</code>
+      </div>
+
+      <p class="scenario-explanation">{{ scenario.explanation }}</p>
+    </div>
+  </section>
+
+  <section class="card-section">
+    <h3>2. Why Native Federation Reduces Long-Term Maintenance vs. Webpack Module Federation</h3>
+    <div class="table-wrapper">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Architecture Dimension</th>
+            <th>Legacy Webpack Module Federation</th>
+            <th>@angular-architects/native-federation (v22)</th>
+            <th>Maintenance Advantage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of comparisonRows">
+            <td class="col-aspect">{{ row.aspect }}</td>
+            <td class="col-legacy">{{ row.webpackMf }}</td>
+            <td class="col-native">{{ row.nativeFed }}</td>
+            <td class="col-advantage">{{ row.advantage }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card-section ui-kit-preview">
+    <h3>3. Remote-Scoped UI Components (Admin MFE Internal Components)</h3>
+    <p class="section-subtitle">
+      Components declared inside <code>AdminEntryModule</code> remain encapsulated within the remote bundle while sharing
+      <code>@angular/core</code> and <code>@angular/common</code> singletons with the Host:
+    </p>
+    <div class="widget-row">
+      <test-button></test-button>
+      <test-button [disabled]="true"></test-button>
+      <test-toggle-switch [checked]="true"></test-toggle-switch>
+    </div>
+  </section>
+</div>
  <div id="progress-circle" #dadds></div>
 <!--<div class="circle-container__progress"></div>
 

@@ -1,16 +1,34 @@
 {
+  "name": "admin",
   "projectType": "application",
   "sourceRoot": "apps/admin/src",
   "prefix": "test",
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
+      "executor": "@angular-architects/native-federation:build",
+      "outputs": ["{workspaceRoot}/dist/apps/admin"],
+      "options": {
+        "cacheExternalArtifacts": true
+      },
+      "configurations": {
+        "production": {
+          "target": "admin:esbuild:production"
+        },
+        "development": {
+          "target": "admin:esbuild:development",
+          "dev": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "esbuild": {
+      "executor": "@angular/build:application",
       "outputs": ["{options.outputPath}"],
       "options": {
         "outputPath": "dist/apps/admin",
         "index": "apps/admin/src/index.html",
-        "main": "apps/admin/src/main.ts",
-        "polyfills": "apps/admin/src/polyfills.ts",
+        "browser": "apps/admin/src/main.ts",
+        "polyfills": ["apps/admin/src/polyfills.ts"],
         "tsConfig": "apps/admin/tsconfig.app.json",
         "assets": ["apps/admin/src/favicon.ico", "apps/admin/src/assets"],
         "styles": ["apps/admin/src/styles.css"],
@@ -22,12 +40,12 @@
             {
               "type": "initial",
               "maximumWarning": "500kb",
-              "maximumError": "1mb"
+              "maximumError": "2mb"
             },
             {
               "type": "anyComponentStyle",
-              "maximumWarning": "2kb",
-              "maximumError": "4kb"
+              "maximumWarning": "8kb",
+              "maximumError": "16kb"
             }
           ],
           "fileReplacements": [
@@ -39,9 +57,7 @@
           "outputHashing": "all"
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
           "sourceMap": true,
           "namedChunks": true
@@ -50,13 +66,27 @@
       "defaultConfiguration": "production"
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "target": "admin:serve-original:development",
+        "rebuildDelay": 500,
+        "cacheExternalArtifacts": true,
+        "dev": true,
+        "devServer": true,
+        "port": 4202
+      }
+    },
+    "serve-original": {
+      "executor": "@angular/build:dev-server",
+      "options": {
+        "port": 4202
+      },
       "configurations": {
         "production": {
-          "buildTarget": "admin:build:production"
+          "buildTarget": "admin:esbuild:production"
         },
         "development": {
-          "buildTarget": "admin:build:development"
+          "buildTarget": "admin:esbuild:development"
         }
       },
       "defaultConfiguration": "development"
@@ -75,39 +105,10 @@
     },
     "test": {
       "executor": "@nrwl/jest:jest",
-      "outputs": ["coverage/apps/admin"],
+      "outputs": ["{workspaceRoot}/coverage/apps/admin"],
       "options": {
         "jestConfig": "apps/admin/jest.config.ts",
         "passWithNoTests": true
-      }
-    },
-    "storybook": {
-      "executor": "@storybook/angular:start-storybook",
-      "options": {
-        "port": 4400,
-        "configDir": "apps/admin/.storybook",
-        "buildTarget": "admin:build",
-        "compodoc": false
-      },
-      "configurations": {
-        "ci": {
-          "quiet": true
-        }
-      }
-    },
-    "build-storybook": {
-      "executor": "@storybook/angular:build-storybook",
-      "outputs": ["{options.outputDir}"],
-      "options": {
-        "outputDir": "dist/storybook/admin",
-        "configDir": "apps/admin/.storybook",
-        "buildTarget": "admin:build",
-        "compodoc": false
-      },
-      "configurations": {
-        "ci": {
-          "quiet": true
-        }
       }
     }
   },

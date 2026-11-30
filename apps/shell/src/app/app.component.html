@@ -1,3 +1,37 @@
+<div class="nf-shell-layout">
+  <nav class="nf-navbar">
+    <div class="nf-brand">
+      <span class="nf-logo">⚡</span>
+      <div>
+        <h1>Native Federation Shell Host</h1>
+        <span class="nf-sub">@angular-architects/native-federation v22.0.6 • Dynamic Host (:4200)</span>
+      </div>
+    </div>
+
+    <ul class="nf-nav-links">
+      <li>
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          🏠 Host Overview &amp; Import Map Inspector
+        </a>
+      </li>
+      <li>
+        <a routerLink="/gallery" routerLinkActive="active">
+          🖼️ Gallery Remote MFE (:4201)
+          <span class="store-counter">{{ selectedCount$ | async }} pinned</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin" routerLinkActive="active">
+          🛠️ Admin Maintenance Console MFE (:4202)
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="nf-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
 <ul *ngIf="false">
   <li routerLink="/">Home</li>
   <li routerLink="/gallery">Gallery</li>
@@ -14,7 +48,7 @@
       alt="Standard img element"
     /> -->
     <img
-      [ngSrc]="postImage1"
+      /* [ngSrc]="postImage1" */
       width="200"
       height="300"
       alt="optimized Image"
@@ -31,7 +65,7 @@
 <div *ngIf="false">
   <img
     class="w-full h-full object-cover"
-    [ngSrc]="postImage1"
+    /* [ngSrc]="postImage1" */
     width="500"
     height="300"
     alt="optimized Image"
